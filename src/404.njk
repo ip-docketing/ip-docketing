@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+title: Page not found
+description: The page you were looking for does not exist.
+eleventyExcludeFromCollections: true
+---
+
+<section class="hero container" style="padding-top: 80px;">
+  <div class="hero__logo">{% include "partials/logo-inline.njk" %}</div>
+  <h1 class="hero__title">404 — Page not found</h1>
+  <p class="hero__lede">
+    The page you were looking for doesn't exist, or has moved. Head back to the
+    home page or jump straight into one of the sections below.
+  </p>
+
+  <div class="cta-row" role="navigation" aria-label="Primary sections">
+    <a class="cta" href="{{ site.url }}/">
+      <span class="cta__icon cta__icon--ink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      </span>
+      <span>
+        <span class="cta__label">Home</span>
+        <span class="cta__sub">Start over from the front page</span>
+      </span>
+    </a>
+    {%- set palette = ["gold", "teal", "plum"] -%}
+    {% for section in collections.topSections %}
+      <a class="cta" href="{{ site.url }}{{ section.url }}">
+        <span class="cta__icon cta__icon--{{ palette[loop.index0 % palette.length] }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        </span>
+        <span>
+          <span class="cta__label">{{ section.url | titleFromUrl }}</span>
+          <span class="cta__sub">{{ section.templateContent | excerpt(14) }}</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

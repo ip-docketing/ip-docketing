@@ -1,0 +1,142 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="{{ site.themeColor }}">
+<meta name="color-scheme" content="light">
+
+{#- Title -#}
+{%- if page.url === "/" -%}
+  {%- set fullTitle = site.fullTitle -%}
+{%- elif title -%}
+  {%- set fullTitle = title + " · " + site.shortName -%}
+{%- else -%}
+  {%- set fullTitle = site.fullTitle -%}
+{%- endif -%}
+
+{#- Description: prefer front matter, then computed (content pages), then site default. -#}
+{%- set pageDesc = description or site.description -%}
+
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+<meta property="og:type" content="{% if isContent %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.shortName }}">
+<meta property="og:title" content="{{ fullTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{{ site.url }}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IP Docketing Automation — patent deadline tracking and portal sync">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ fullTitle }}">
+<meta name="twitter:description" content="{{ pageDesc }}">
+<meta name="twitter:image" content="{{ site.url }}/og-image.png">
+
+<link rel="icon" href="{{ '/assets/img/favicon.ico' | assetHash }}" sizes="any">
+<link rel="icon" href="{{ '/assets/img/icons/icon.svg' | assetHash }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/img/icons/apple-touch-icon.png' | assetHash }}">
+<link rel="manifest" href="/manifest.webmanifest">
+
+{#- Apple PWA meta -#}
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="{{ site.shortName }}">
+
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | assetHash }}">
+
+{% if content | hasKatex %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+{% endif %}
+
+{#- ----------------------------- JSON-LD ----------------------------- -#}
+{%- set orgLd -%}
+{
+  "@type": "Organization",
+  "@id": "{{ site.url }}/#org",
+  "name": "{{ site.shortName | jsonString | safe }}",
+  "url": "{{ site.url }}/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "{{ site.url }}/assets/img/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+  }
+}
+{%- endset -%}
+
+{%- set siteLd -%}
+{
+  "@type": "WebSite",
+  "@id": "{{ site.url }}/#website",
+  "url": "{{ site.url }}/",
+  "name": "{{ site.fullTitle | jsonString | safe }}",
+  "description": "{{ site.description | jsonString | safe }}",
+  "inLanguage": "en",
+  "publisher": { "@id": "{{ site.url }}/#org" }
+}
+{%- endset -%}
+
+{% if page.url === "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {{ orgLd | safe }},
+    {{ siteLd | safe }}
+  ]
+}
+</script>
+{% else %}
+{#- Build breadcrumb list -#}
+{%- set crumbs = page.url | breadcrumbs -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {{ orgLd | safe }},
+    {{ siteLd | safe }},
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ site.url }}{{ page.url }}#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ site.url }}/"
+        }{% for c in crumbs %},
+        {
+          "@type": "ListItem",
+          "position": {{ loop.index + 1 }},
+          "name": "{{ c.url | titleFromUrl | jsonString | safe }}",
+          "item": "{{ site.url }}{{ c.url }}"
+        }{% endfor %}
+      ]
+    }{% if isContent %},
+    {
+      "@type": "TechArticle",
+      "@id": "{{ site.url }}{{ page.url }}#article",
+      "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+      "headline": "{{ title | jsonString | safe }}",
+      "description": "{{ pageDesc | jsonString | safe }}",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "author": { "@id": "{{ site.url }}/#org" },
+      "publisher": { "@id": "{{ site.url }}/#org" },
+      "image": "{{ site.url }}/assets/img/icons/icon-512.png",
+      "url": "{{ site.url }}{{ page.url }}",
+      "articleSection": "{{ sectionTitle | jsonString | safe }}",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "IP paralegals, law firm operations, legal-tech developers, Python automation engineers"
+      },
+      "keywords": "patent docketing, IP docketing, deadline tracking, USPTO, EPO, WIPO, PCT, patent automation"
+    }{% endif %}
+  ]
+}
+</script>
+{% endif %}

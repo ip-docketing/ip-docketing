@@ -1,0 +1,25 @@
+{
+  "name": "ip-docketing-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Patent/IP Docketing & Deadline Tracking Automation — static site",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve --quiet",
+    "clean": "rm -rf _site",
+    "deploy": "npm run clean && npm run build && wrangler deploy",
+    "deploy:dry": "npm run clean && npm run build && wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+    "markdown-it": "^13.0.2",
+    "markdown-it-anchor": "^8.6.7",
+    "markdown-it-attrs": "^4.2.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "markdown-it-katex": "^2.0.3"
+  }
+}

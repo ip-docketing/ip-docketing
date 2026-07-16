@@ -1,0 +1,13 @@
+name = "ip-docketing"
+compatibility_date = "2025-05-27"
+
+# Workers Static Assets — serves the Eleventy build output.
+# Headers and redirects are configured via _headers and _redirects files
+# inside the assets directory.
+[assets]
+directory = "./_site"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+
+[observability]
+enabled = true

@@ -1,0 +1,83 @@
+---
+layout: layouts/base.njk
+permalink: /
+title: Patent / IP Docketing & Deadline Tracking Automation
+description: Automate patent docketing, deadline calculation, and portal sync with USPTO, EPO, and WIPO. Production-ready guides for IP operations teams and legal engineers.
+---
+
+<section class="hero container">
+  {% set id = "hero" %}
+  <div class="hero__logo">{% include "partials/logo-inline.njk" %}</div>
+
+  <h1 class="hero__title">Patent &amp; IP Docketing<br>Automation, done right.</h1>
+
+  <p class="hero__lede">
+    Production-grade patterns for IP paralegals, law firm operations, legal-tech developers, and Python automation engineers who need
+    <strong>deterministic deadline tracking</strong>, <strong>portal sync</strong>, and
+    <strong>audit-ready compliance</strong> across USPTO, EPO and WIPO workflows.
+  </p>
+
+  <p class="hero__lede">
+    Every guide here favors operational accuracy and reproducible implementation over theoretical discussion — exact rule logic,
+    schema mappings, retry budgets, and immutable audit trails you can ship.
+  </p>
+
+  <div class="cta-row" role="navigation" aria-label="Primary sections">
+    {%- set palette = ["ink", "gold", "teal", "plum"] -%}
+    {% for section in collections.topSections %}
+      {%- set tone = palette[loop.index0 % palette.length] -%}
+      <a class="cta" href="{{ site.url }}{{ section.url }}">
+        <span class="cta__icon cta__icon--{{ tone }}">
+          {% if loop.index0 == 0 %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+          {% elif loop.index0 == 1 %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          {% else %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/><path d="M8 13l3 3 5-6"/></svg>
+          {% endif %}
+        </span>
+        <span>
+          <span class="cta__label">{{ section.url | titleFromUrl }}</span>
+          <span class="cta__sub">{{ section.templateContent | excerpt(16) }}</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container container--wide">
+  <div class="home-intro">
+    <h2 style="border:none; text-align:center;">What's inside</h2>
+    <p>
+      The site is organized into focused engineering tracks. Each track maps directly to a real production concern in modern
+      IP operations — from raw portal acquisition to canonical normalization, jurisdiction-specific deadline math, and
+      cryptographically chained audit trails. Browse a section to see the underlying guides.
+    </p>
+  </div>
+
+  <div class="section-grid">
+    {% for section in collections.topSections %}
+      <a class="section-card" href="{{ site.url }}{{ section.url }}">
+        <h3>{{ section.url | titleFromUrl }}</h3>
+        <p>{{ section.templateContent | excerpt(28) }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container container--wide" style="margin-top: 56px;">
+  <h2 style="border:none; text-align:center;">All guides</h2>
+  <div class="section-grid">
+    {% for page in collections.contentPages %}
+      {% set depth = (page.url | breadcrumbs).length %}
+      {% if depth > 1 %}
+      <a class="section-card" href="{{ site.url }}{{ page.url }}">
+        <h3>{{ page.url | titleFromUrl }}</h3>
+        <p style="font-size:0.85rem; color: var(--muted); margin-bottom: 4px;">
+          {{ page.url | parentUrl | titleFromUrl }}
+        </p>
+      </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

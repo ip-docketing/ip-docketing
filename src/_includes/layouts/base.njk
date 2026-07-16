@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  {% include "partials/head.njk" %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "partials/header.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+
+  <script src="{{ '/assets/js/main.js' | assetHash }}" defer></script>
+  {% if content | hasMermaid %}
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        background: "#ffffff",
+        primaryColor: "#f3eedf",
+        primaryTextColor: "#1c2230",
+        primaryBorderColor: "#1f3a68",
+        lineColor: "#2e6f7a",
+        secondaryColor: "#e0b54a",
+        tertiaryColor: "#fbfaf6",
+        fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+      }
+    });
+  </script>
+  {% endif %}
+
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').catch(function(){});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+---
+<div class="content-wrap container--wide">
+  <article class="article">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ site.url }}/">Home</a></li>
+        {% for crumb in page.url | breadcrumbs %}
+          {% if loop.last %}
+            <li aria-current="page">{{ crumb.label }}</li>
+          {% else %}
+            <li><a href="{{ site.url }}{{ crumb.url }}">{{ crumb.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    {%- set parent = page.url | parentUrl -%}
+    {%- set related = collections.contentPages | siblings(page.url) -%}
+
+    {% if related.length or parent %}
+    <section class="related" aria-label="Related pages">
+      <h2>Related</h2>
+      <ul class="related-list">
+        {% if parent and parent !== page.url %}
+          <li><a href="{{ site.url }}{{ parent }}">← {{ parent | titleFromUrl }}</a></li>
+        {% endif %}
+        {% for item in related %}
+          <li><a href="{{ site.url }}{{ item.url }}">{{ item.url | titleFromUrl }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </article>
+</div>

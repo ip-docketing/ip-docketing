@@ -1,0 +1,44 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="{{ site.url }}/">
+      {% include "partials/logo-inline.njk" %}
+      <span class="brand__text">
+        IP Docketing
+        <small>Automation &amp; Compliance</small>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+
+    {%- set topUrl = page.url | topSectionUrl -%}
+    <nav class="site-nav" id="primary-nav" aria-label="Primary">
+      <ul>
+        <li>
+          <a href="{{ site.url }}/" {% if page.url === "/" %}class="is-active" aria-current="page"{% endif %}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+            <span>Home</span>
+          </a>
+        </li>
+        {% for section in collections.topSections %}
+          {%- set isActive = topUrl === section.url -%}
+          <li>
+            <a href="{{ site.url }}{{ section.url }}" {% if isActive %}class="is-active" aria-current="page"{% endif %}>
+              {%- set idx = loop.index0 % 3 -%}
+              {% if idx == 0 %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+              {% elif idx == 1 %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              {% else %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h16"/><circle cx="18" cy="12" r="2"/></svg>
+              {% endif %}
+              <span>{{ section.data.navTitle or (section.url | titleFromUrl) }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
